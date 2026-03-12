@@ -1,0 +1,120 @@
+### Metadata of the service
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+### $top, $skip, $count, $select, $filter, $expand
+
+### Get data from Employee Service
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv
+
+### Get data from ProductService
+GET http://localhost:4004/odata/v4/CatalogService/ProductSrv
+
+
+### I wanted to access first 10 records
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv?$top=10
+
+
+### I wanted to access 11th record to 20th record
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv?$top=10&$skip=20
+
+
+### I wanted to see the count of the employee service
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv/$count
+
+
+### I wanted to see the specific columns from the service
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv?$select=nameFirst,nameLast,phoneNumber,email,gender,language
+
+
+### I wanted to see only female employees in the Organization
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv?$filter=gender eq 'F'
+
+
+### I wanted to see the employees whose salary is more than 50000 USD
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv?$filter=salaryAmount gt 50000
+
+
+### I wanted to see the orders information along with item details
+GET http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSrv?$expand=Items
+
+
+### Get data from Employee Service
+GET http://localhost:4004/odata/v4/CatalogService/EmployeeSrv(02BD2137-0890-1EEA-A6C2-BB55C19787FB)
+
+
+### Insert a record into the Employee Service
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSrv
+Content-Type: application/json
+
+{
+  "Currency_code": "USD",
+  "ID": "02BD2137-0890-1EEA-A6C2-BB55C19787BB",
+  "accountNumber": "111222444",
+  "bankId": "510000766",
+  "bankName": "My Bank of Mumbai",
+  "email": "vk.sharma@itelo.info",
+  "gender": "M",
+  "language": "E",
+  "loginName": "VKSHARMA",
+  "nameFirst": "VK",
+  "nameInitials": null,
+  "nameLast": "Sharma",
+  "nameMiddle": null,
+  "phoneNumber": "+1 998 364 555",
+  "salaryAmount": "55549.00"
+}
+
+### Update the salary of an employee
+PUT http://localhost:4004/odata/v4/CatalogService/EmployeeSrv/02BD2137-0890-1EEA-A6C2-BB55C19787BB
+Content-Type: application/json
+
+{
+    "Currency_code": "USD",
+    "salaryAmount": "115000.00"
+}
+
+### Delete the employee
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSrv/02BD2137-0890-1EEA-A6C2-BB55C19787BB
+
+
+### Local Test / Mock Test of Custom Functions - It will retrun top 10 heighest paid employee details
+GET http://localhost:4004/odata/v4/CatalogService/getHighestSalariedEmployees()
+
+
+### Insert a record into the Employee Service using Custom Action
+POST http://localhost:4004/odata/v4/CatalogService/createEmployee
+Content-Type: application/json
+
+{
+  "Currency_code": "USD",
+  "ID": "02BD2137-0890-1EEA-A6C2-BB55C19799CC",
+  "accountNumber": "111222111",
+  "bankId": "510000788",
+  "bankName": "My Bank of Delhi",
+  "email": "virat.kohli@itelo.info",
+  "gender": "M",
+  "language": "E",
+  "loginName": "VKOHLI",
+  "nameFirst": "Virat",
+  "nameInitials": null,
+  "nameLast": "Kohli",
+  "nameMiddle": null,
+  "phoneNumber": "+1 998 364 999",
+  "salaryAmount": "55500.00"
+}
+
+
+
+### Provide discount using instance bounded action based on parameters
+POST http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSrv/74867AD200E41EDBA5D8B0C98DC2A052/discountPrice
+Content-Type: application/json
+
+{}
+
+
+###
+GET http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSrv/74867AD200E41EDBA5D8B0C98DC2A052
+
+
+### Getting biggest order using Instance Bounded Functiuon
+GET http://localhost:4004/odata/v4/CatalogService/PurchaseOrderSrv/74867AD200E41EDBA5D8B0C98DC2A052/largeOrder()
