@@ -1,7 +1,6 @@
 module.exports = cds.service.impl( async function() {
     // Step-1 : Get the object from ODATA entities
     let { EmployeeSrv, PurchaseOrderSrv } = this.entities ;
-
     // Step-2: this.before() - Define a generic handler for the pre-validations / pre-check
     // There are three generic handlers : this.before(), this.after(), this.on()
     this.before('UPDATE', EmployeeSrv, (request, response ) =>{
@@ -10,7 +9,6 @@ module.exports = cds.service.impl( async function() {
             request.error(500, "Please get the approval from your line manager.")
         }
     })
-
     // Implementation of my function
     this.on('getHighestSalariedEmployees', async(request, response) =>{
         try {
