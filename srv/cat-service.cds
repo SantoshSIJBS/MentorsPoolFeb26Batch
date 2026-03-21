@@ -45,6 +45,10 @@ service CatalogService @(path: 'CatalogService') {
             end as LSC: Integer,   
     } actions {
         // Declare Instance Bounded Action
+        @cds.odata.bindingparameter.name : 'RAM'
+        @Common.SideEffects : {
+            TargetProperties : ['RAM/GROSS_AMOUNT']
+        }
         action discountPrice();
         // Declare Instance Bounded Function
         function largeOrder() returns array of  PurchaseOrderSrv ;
