@@ -7,6 +7,7 @@
         {
             "source" : "^/poapp/webapp/(.*)",
             "target" : "$1",
+            "localDir" : "poapp/webapp/",
             "authenticationType" : "xsuaa"
         },
         {

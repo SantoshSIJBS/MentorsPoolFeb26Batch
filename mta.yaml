@@ -11,7 +11,7 @@ build-parameters:
         - npm ci
         - npx cds build --production
 modules:
-# Start of UI Module
+# BOC UI Module
   - name: purchseordersappl-ui
     type: nodejs
     path: app
@@ -28,7 +28,7 @@ modules:
           forwardAuthToken: true
           url: '~{srv-url}'
       - name: purchseordersappl-auth
-# End of UI Module
+# EOC UI Module
   - name: purchseordersappl-srv
     type: nodejs
     path: gen/srv
