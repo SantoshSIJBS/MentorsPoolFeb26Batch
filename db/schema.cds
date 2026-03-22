@@ -74,7 +74,7 @@ context transaction {
         PARTNER_GUID : Association to master.BusinessPartners @(title: '{i18n>PARTNER_GUID}');
         LIFECYCLE_STATUS : String(1) @(title: '{i18n>LIFECYCLE_STATUS}');
         OVERALL_STATUS : String(1) @(title: '{i18n>OVERALL_STATUS}');
-        Items : Association to many PurchaseItems on Items.PARENT_KEY = $self ;
+        Items : Composition of many PurchaseItems on Items.PARENT_KEY = $self ;
     }
 
     entity PurchaseItems : common.Amount {

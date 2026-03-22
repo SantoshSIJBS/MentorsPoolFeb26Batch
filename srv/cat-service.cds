@@ -2,7 +2,7 @@ using {purchaseordersappl.db as database} from '../db/schema';
 using {purchaseordersappl.common as common} from '../db/reuse';
 
 
-service CatalogService @(path: 'CatalogService') {
+service CatalogService @(path: 'CatalogService', require: 'authenticated-user') {
 
     // entity <Service Name> as projection on <Design time Table Name>
     entity BusinessParterSrv as projection on database.master.BusinessPartners;
@@ -12,7 +12,7 @@ service CatalogService @(path: 'CatalogService') {
     entity EmployeeSrv       as projection on database.master.Employees;
 
     entity ProductSrv        as projection on database.master.Products;
-
+    @odata.draft.enabled: true
     entity PurchaseOrderSrv  as projection on database.transaction.PurchaseOrders {
         *,
         case OVERALL_STATUS
